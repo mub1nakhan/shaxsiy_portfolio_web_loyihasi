@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Blog | Portfolio{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Blog</h2>
+        <span class="pill">Fikrlar va tajriba</span>
+      </div>
+      <div class="grid grid-3">
+        {% for post in posts %}
+          <div class="card">
+            <h4>{{ post.title }}</h4>
+            <p class="muted">{{ post.excerpt|default:post.content|truncatewords:24 }}</p>
+            <a class="link" href="{% url 'blog_detail' post.slug %}">O‘qish</a>
+          </div>
+        {% empty %}
+          <div class="card">Blog postlar hali yo‘q.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

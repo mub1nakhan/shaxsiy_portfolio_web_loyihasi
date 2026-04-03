@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spline+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div class="bg-shapes">
+      <span class="shape shape-1"></span>
+      <span class="shape shape-2"></span>
+      <span class="shape shape-3"></span>
+    </div>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="logo" href="{% url 'home' %}">Mine<span>Portfolio</span></a>
+        <nav class="nav">
+          <a href="{% url 'about' %}">About</a>
+          <a href="{% url 'skills' %}">Skills</a>
+          <a href="{% url 'projects' %}">Projects</a>
+          <a href="{% url 'services' %}">Services</a>
+          <a href="{% url 'blog_list' %}">Blog</a>
+          <a class="button button-light" href="{% url 'contact' %}">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© {% now "Y" %} Mine Portfolio. Barcha huquqlar himoyalangan.</p>
+        <div class="footer-links">
+          <a href="{% url 'projects' %}">Loyihalar</a>
+          <a href="{% url 'services' %}">Xizmatlar</a>
+          <a href="{% url 'contact' %}">Bog'lanish</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

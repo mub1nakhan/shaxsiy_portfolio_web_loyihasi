@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} | Blog{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <a class="link" href="{% url 'blog_list' %}">← Orqaga</a>
+      <div class="card blog-detail">
+        <h1>{{ post.title }}</h1>
+        <p class="muted">
+          {% if post.published_at %}{{ post.published_at|date:"d M Y" }}{% else %}Yangi{% endif %}
+        </p>
+        <div class="content">
+          {{ post.content|linebreaks }}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

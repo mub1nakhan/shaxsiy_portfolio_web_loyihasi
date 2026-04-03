@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}About | Portfolio{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Men haqimda</h2>
+        <span class="pill">Professional profil</span>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>{% if about %}{{ about.full_name }}{% else %}Ism Familiya{% endif %}</h3>
+          <p class="muted">{% if about %}{{ about.role|default:"Web Developer" }}{% else %}Web Developer{% endif %}</p>
+          <p class="lead">
+            {% if about %}
+              {{ about.bio }}
+            {% else %}
+              Qisqacha bio yozing: tajriba, yo‘nalish, asosiy yutuqlar va o‘zingiz haqida kichik hikoya.
+            {% endif %}
+          </p>
+        </div>
+        <div class="card accent">
+          <h4>Kontakt ma’lumotlari</h4>
+          <ul class="list">
+            <li><strong>Joylashuv:</strong> {% if about %}{{ about.location|default:"Toshkent" }}{% else %}Toshkent{% endif %}</li>
+            <li><strong>Email:</strong> {% if about %}{{ about.email|default:"you@example.com" }}{% else %}you@example.com{% endif %}</li>
+            <li><strong>Telefon:</strong> {% if about %}{{ about.phone|default:"+998 90 000 00 00" }}{% else %}+998 90 000 00 00{% endif %}</li>
+            <li><strong>Website:</strong> {% if about %}{{ about.website|default:"portfolio.uz" }}{% else %}portfolio.uz{% endif %}</li>
+          </ul>
+          <a class="button button-light w-100" href="{% url 'contact' %}">Hamkorlikni boshlash</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

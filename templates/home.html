@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}Home | Portfolio{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Portfolio 2026</p>
+        <h1>
+          {% if about and about.hero_title %}
+            {{ about.hero_title }}
+          {% else %}
+            Zamonaviy web tajribalarini yarataman
+          {% endif %}
+        </h1>
+        <p class="lead">
+          {% if about and about.hero_subtitle %}
+            {{ about.hero_subtitle }}
+          {% else %}
+            Django va front-end texnologiyalari yordamida brendlar uchun kuchli, tez va intuitiv saytlar quraman.
+          {% endif %}
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="{% url 'projects' %}">Loyihalarni ko‘rish</a>
+          <a class="button button-ghost" href="{% url 'contact' %}">Bog'lanish</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span>Fokus</span>
+            <strong>Full-Stack Django</strong>
+          </div>
+          <div>
+            <span>Joylashuv</span>
+            <strong>{% if about %}{{ about.location|default:"Toshkent" }}{% else %}Toshkent{% endif %}</strong>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>{% if about %}{{ about.full_name }}{% else %}Sizning ismingiz{% endif %}</h3>
+        <p class="muted">{% if about %}{{ about.role|default:"Web Developer" }}{% else %}Web Developer{% endif %}</p>
+        <div class="hero-card-grid">
+          <div>
+            <span>Skills</span>
+            <strong>{{ skills|length }}</strong>
+          </div>
+          <div>
+            <span>Projects</span>
+            <strong>{{ projects|length }}</strong>
+          </div>
+          <div>
+            <span>Services</span>
+            <strong>{{ services|length }}</strong>
+          </div>
+        </div>
+        <a class="button button-light w-100" href="{% url 'about' %}">Batafsil</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Asosiy ko‘nikmalar</h2>
+        <a class="link" href="{% url 'skills' %}">Barchasini ko‘rish</a>
+      </div>
+      <div class="grid grid-3">
+        {% for skill in skills %}
+          <div class="card">
+            <h4>{{ skill.name }}</h4>
+            <p class="muted">{{ skill.category|default:"Full-stack" }}</p>
+            <div class="progress">
+              <span style="width: {{ skill.level }}%"></span>
+            </div>
+            <small>{{ skill.level }}%</small>
+          </div>
+        {% empty %}
+          <div class="card">Hozircha ko‘nikmalar kiritilmagan.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured loyihalar</h2>
+        <a class="link" href="{% url 'projects' %}">Barcha loyihalar</a>
+      </div>
+      <div class="grid grid-3">
+        {% for project in projects %}
+          <div class="card project-card">
+            <h4>{{ project.title }}</h4>
+            <p class="muted">{{ project.summary|truncatewords:18 }}</p>
+            <p class="tag">{{ project.tech_stack|default:"Django • API • UI" }}</p>
+            <div class="card-actions">
+              {% if project.project_url %}
+                <a class="link" href="{{ project.project_url }}" target="_blank">Live</a>
+              {% endif %}
+              {% if project.repo_url %}
+                <a class="link" href="{{ project.repo_url }}" target="_blank">Repo</a>
+              {% endif %}
+            </div>
+          </div>
+        {% empty %}
+          <div class="card">Hozircha loyihalar yo‘q.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>So‘nggi bloglar</h2>
+        <a class="link" href="{% url 'blog_list' %}">Barcha postlar</a>
+      </div>
+      <div class="grid grid-3">
+        {% for post in posts %}
+          <div class="card">
+            <h4>{{ post.title }}</h4>
+            <p class="muted">{{ post.excerpt|default:post.content|truncatewords:20 }}</p>
+            <a class="link" href="{% url 'blog_detail' post.slug %}">O‘qish</a>
+          </div>
+        {% empty %}
+          <div class="card">Blog postlar hali yo‘q.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

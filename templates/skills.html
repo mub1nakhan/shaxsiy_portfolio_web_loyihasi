@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Skills | Portfolio{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ko‘nikmalar</h2>
+        <span class="pill">Ishonchli stack</span>
+      </div>
+      <div class="grid grid-3">
+        {% for skill in skills %}
+          <div class="card">
+            <h4>{{ skill.name }}</h4>
+            <p class="muted">{{ skill.category|default:"Full-stack" }}</p>
+            <div class="progress">
+              <span style="width: {{ skill.level }}%"></span>
+            </div>
+            <small>{{ skill.level }}%</small>
+          </div>
+        {% empty %}
+          <div class="card">Hozircha ko‘nikmalar kiritilmagan.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

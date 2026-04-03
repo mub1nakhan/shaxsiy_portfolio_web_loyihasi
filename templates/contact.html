@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Contact | Portfolio{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Bog'lanish</h2>
+        <span class="pill">Keling, loyiha qilamiz</span>
+      </div>
+      <div class="grid grid-2">
+        <div class="card accent">
+          <h3>Tezkor brif</h3>
+          <p class="muted">
+            Loyihangiz haqida qisqacha yozing. 24 soat ichida javob beraman.
+          </p>
+          <ul class="list">
+            <li>Sayt turi: landing / corporate / e-commerce</li>
+            <li>Funktsiyalar: blog, CRM, payment, admin</li>
+            <li>Muddat va budjet</li>
+          </ul>
+        </div>
+        <div class="card">
+          <form method="post" class="form">
+            {% csrf_token %}
+            <label>
+              Ism Familiya
+              <input type="text" name="full_name" placeholder="Ism Familiya" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Mavzu
+              <input type="text" name="subject" placeholder="Loyiha turi" />
+            </label>
+            <label>
+              Xabar
+              <textarea name="message" rows="5" placeholder="Qisqacha yozing..." required></textarea>
+            </label>
+            <button class="button w-100" type="submit">Yuborish</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

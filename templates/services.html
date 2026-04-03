@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Services | Portfolio{% endblock %}
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Xizmatlar</h2>
+        <span class="pill">Yondashuv va yechimlar</span>
+      </div>
+      <div class="grid grid-3">
+        {% for service in services %}
+          <div class="card">
+            <h4>{{ service.title }}</h4>
+            <p class="muted">{{ service.description }}</p>
+          </div>
+        {% empty %}
+          <div class="card">Hozircha xizmatlar yo‘q.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
